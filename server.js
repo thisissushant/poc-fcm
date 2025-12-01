@@ -1,0 +1,13 @@
+require("dotenv").config();
+const express = require("express");
+const notificationRoutes = require("./src/notificationRoutes");
+
+const app = express();
+app.use(express.json());
+
+app.use("/", notificationRoutes);
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
